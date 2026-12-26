@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="ANHRKA — a considered collection of everyday essentials.">
+  <title>ANHRKA | The Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/storefront.js"></script>
+</head>
+<body class="storefront-page">
+  <div class="announcement">THE ANHRKA COLLECTION <span>—</span> DISCOVER SOMETHING DISTINCT</div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ANHRKA home">ANHRKA<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#collection">Collection</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-contact" href="https://wa.me/923323778295" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE ART OF SELECTED LIVING</p>
+        <h1>Elegance in<br><em>every detail.</em></h1>
+        <p class="hero-copy">A curated collection. A distinctive point of view.<br>Discover the ANHRKA edit.</p>
+        <a class="button button-gold" href="#collection">Explore the collection <span>↘</span></a>
+      </div>
+      <div class="hero-side-note">EST. ANHRKA <span>•</span> A DISTINCTIVE COLLECTION</div>
+      <div class="hero-index"><span>01</span> / 03</div>
+    </section>
+
+    <section class="intro-strip" id="about">
+      <span class="strip-label">OUR APPROACH</span>
+      <p>Thoughtfully selected. Clearly presented.<br><strong>Made to be discovered.</strong></p>
+      <span class="strip-mark">A.</span>
+    </section>
+
+    <section class="collection-section section-wrap" id="collection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE EDIT</p>
+          <h2>Explore the <em>collection.</em></h2>
+        </div>
+        <p class="section-note">Find the piece that speaks to you.</p>
+      </div>
+
+      <div class="collection-tools">
+        <div class="category-list" id="categoryList">
+          <button class="category-chip active" data-category="all">All pieces</button>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="productSearch" type="search" placeholder="Search the collection..." autocomplete="off">
+        </label>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite">
+        <div class="loading-state"><span class="loader"></span><p>Curating the collection…</p></div>
+      </div>
+      <p class="collection-footnote">For availability, details and orders, contact ANHRKA directly on WhatsApp.</p>
+    </section>
+
+    <section class="closing-banner">
+      <p class="eyebrow">A PERSONAL CONNECTION</p>
+      <h2>Questions? Let's <em>talk.</em></h2>
+      <p>Contact us for product details and order assistance.</p>
+      <a class="button button-outline" href="https://wa.me/923323778295" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home">ANHRKA<span class="brand-dot">.</span></a>
+    <p>© <span id="year"></span> ANHRKA. All rights reserved.</p>
+    <a href="https://wa.me/923323778295" target="_blank" rel="noopener">Connect with us ↗</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>ANHRKA | Publisher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/publisher.js"></script>
+</head>
+<body class="publisher-page">
+  <header class="publisher-header">
+    <a class="brand" href="index.html">ANHRKA<span class="brand-dot">.</span></a>
+    <span class="publisher-label">PUBLISHER STUDIO</span>
+    <a class="quiet-link" href="index.html" target="_blank" rel="noopener">View storefront ↗</a>
+  </header>
+
+  <main class="publisher-main">
+    <section class="login-panel" id="loginPanel">
+      <p class="eyebrow"><span class="eyebrow-line"></span> PRIVATE ACCESS</p>
+      <h1>Publisher <em>sign in.</em></h1>
+      <p class="muted-copy">Sign in with the publisher account created in Firebase Authentication.</p>
+      <form id="loginForm" class="publisher-form login-form">
+        <label>Email address
+          <input id="loginEmail" type="email" value="meerrazasoomro170@gmail.com" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </label>
+        <button class="button button-gold button-full" type="submit">Sign in <span>→</span></button>
+        <p class="form-message" id="loginMessage" role="alert"></p>
+      </form>
+      <p class="security-note"><span>◆</span> Access is restricted to the approved publisher email.</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ANHRKA CONTROL ROOM</p>
+          <h1>Manage the <em>collection.</em></h1>
+          <p class="muted-copy">Add products here. Published products appear on the public storefront.</p>
+        </div>
+        <button class="button button-outline button-small" id="signOutButton" type="button">Sign out</button>
+      </div>
+
+      <div class="dashboard-layout">
+        <section class="editor-card">
+          <div class="editor-heading">
+            <div>
+              <p class="eyebrow">PRODUCT DETAILS</p>
+              <h2 id="formTitle">Add a product</h2>
+            </div>
+            <span class="editor-symbol">A.</span>
+          </div>
+          <form id="productForm" class="publisher-form">
+            <input id="productId" type="hidden">
+            <label>Product name
+              <input id="productName" type="text" maxlength="90" placeholder="Enter product name" required>
+            </label>
+            <div class="form-row">
+              <label>Category
+                <input id="productCategory" type="text" maxlength="40" placeholder="e.g. Featured" required>
+              </label>
+              <label>Price (PKR)
+                <input id="productPrice" type="number" min="1" step="1" placeholder="e.g. 2500" required>
+              </label>
+            </div>
+            <label>Image URL <span class="field-hint">(direct HTTPS image link)</span>
+              <input id="productImage" type="url" placeholder="https://example.com/image.jpg">
+            </label>
+            <p class="field-help">This version uses image links. Firebase Storage uploads are not enabled, so no paid Storage plan is needed for this setup.</p>
+            <label>Description
+              <textarea id="productDescription" rows="4" maxlength="500" placeholder="Write a short product description..."></textarea>
+            </label>
+            <div class="form-options">
+              <label class="check-label"><input id="productFeatured" type="checkbox"> Feature this product</label>
+              <label class="check-label"><input id="productActive" type="checkbox" checked> Visible in store</label>
+            </div>
+            <div class="form-actions">
+              <button class="button button-gold" id="saveProductButton" type="submit">Publish product <span>→</span></button>
+              <button class="button button-quiet" id="cancelEditButton" type="button" hidden>Cancel edit</button>
+            </div>
+            <p class="form-message" id="productMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section class="inventory-card">
+          <div class="inventory-heading">
+            <div>
+              <p class="eyebrow">LIVE INVENTORY</p>
+              <h2>Your products <span class="count-pill" id="productCount">0</span></h2>
+            </div>
+            <span class="live-indicator"><i></i> Connected</span>
+          </div>
+          <div id="inventoryList" class="inventory-list">
+            <div class="empty-inventory">Loading products…</div>
+          </div>
+        </section>
+      </div>
+      <p class="dashboard-footnote">Storefront changes are saved in Firestore. Keep your Firebase password private and do not share it in chat.</p>
+    </section>
+
+    <section class="access-denied" id="accessDenied" hidden>
+      <p class="eyebrow">ACCESS RESTRICTED</p>
+      <h1>This account is <em>not authorised.</em></h1>
+      <p class="muted-copy">Sign in using the approved publisher account.</p>
+      <button class="button button-outline" id="deniedSignOut" type="button">Return to sign in</button>
+    </section>
+  </main>
+  <footer class="site-footer publisher-footer">
+    <a class="brand footer-brand" href="index.html">ANHRKA<span class="brand-dot">.</span></a>
+    <p>Publisher Studio · © <span id="year"></span> ANHRKA</p>
+    <a href="index.html">Storefront ↗</a>
+  </footer>
+</body>
+</html>
